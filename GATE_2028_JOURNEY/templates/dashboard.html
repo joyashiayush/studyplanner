@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="topline">
+  <div><h1>Hello Ayush! 👋</h1><p>Your GATE 2028 journey is on track. One day at a time.</p></div>
+  <div class="date-pill">▣ {{ today }}</div>
+</header>
+
+<section class="hero">
+  <div class="hero-info">
+    <div class="hero-row"><span>🎯</span><div><small>Target Exam</small><strong>February 2028</strong></div></div>
+    <div class="hero-row"><span>🏆</span><div><small>Goal</small><strong>AIR 1</strong></div></div>
+    <div class="hero-row"><span>◷</span><div><small>Mission</small><strong>Stay consistent</strong></div></div>
+  </div>
+  <div class="hero-message"><span>Consistency</span><br>builds success.</div>
+  <div class="quote-float">“Small steps every day<br>lead to big achievements.”<small>— YOUR GATE 2028 JOURNEY</small></div>
+</section>
+
+<section class="stats">
+  <article class="stat-card cyan"><div>📘 Total Study Hours</div><strong>{{ '%.1f'|format(totals.hours) }} h</strong><small>Every hour counts</small></article>
+  <article class="stat-card orange"><div>🔥 Current Streak</div><strong>{{ streak }} Days</strong><small>Keep the chain alive</small></article>
+  <article class="stat-card blue"><div>✓ PYQs Solved</div><strong>{{ totals.pyqs }}</strong><small>{{ accuracy }}% correct accuracy</small></article>
+  <article class="stat-card purple"><div>🎯 Active Study Days</div><strong>{{ totals.active_days }}</strong><small>Days you showed up</small></article>
+</section>
+
+<div class="content-grid">
+  <div class="left-column">
+    <section class="panel" id="analytics">
+      <div class="panel-heading"><h2>Subject-wise Study Hours</h2><span class="muted">Your effort by subject</span></div>
+      <div class="chart-wrap"><canvas id="subjectChart"></canvas></div>
+      <script id="subject-data" type="application/json">{{ subjects|map(attribute='hours')|list|tojson }}</script>
+      <script id="subject-labels" type="application/json">{{ subjects|map(attribute='subject')|list|tojson }}</script>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading"><h2>Recent Updates</h2><a href="{{ url_for('all_updates') }}">View all →</a></div>
+      {% if updates %}
+        <div class="update-list">
+          {% for item in updates %}
+          <div class="update-item"><div class="check">✓</div><div class="update-copy"><strong>{{ item.study_date }} — {{ '%.1f'|format(item.study_hours) }} hrs · {{ item.pyqs }} PYQs</strong><small>{{ item.subject }}: {{ item.topics }}</small></div><span class="tag">Logged</span></div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="empty">Your first update is waiting. Log today's study session →</div>
+      {% endif %}
+    </section>
+  </div>
+
+  <section class="panel form-panel" id="daily-form">
+    <div class="panel-heading"><h2>✏️ Add Daily Update</h2><span class="live-dot">●</span></div>
+    <form action="{{ url_for('add_update') }}" method="post">
+      <label>Date<input type="date" name="study_date" value="{{ today }}" required></label>
+      <label>Subject<select name="subject" required>
+        <option value="">Select subject</option>
+        {% for subject in ['Engineering Mathematics','Discrete Mathematics','Digital Logic','Computer Organization','C Programming','Data Structures & Algorithms','Theory of Computation','Compiler Design','Operating Systems','DBMS','Computer Networks','General Aptitude'] %}
+        <option>{{ subject }}</option>{% endfor %}
+      </select></label>
+      <label>Topics learned<input name="topics" placeholder="e.g. Limits, continuity, trees..." required></label>
+      <div class="two-fields">
+        <label>Study hours<input type="number" name="study_hours" min="0" max="24" step="0.25" placeholder="e.g. 3.5" required></label>
+        <label>PYQs solved<input type="number" name="pyqs" min="0" value="0" required></label>
+      </div>
+      <label>Correct answers<input type="number" name="correct" min="0" value="0" required></label>
+      <label>Key takeaway<textarea name="takeaway" rows="2" placeholder="What did you understand today?"></textarea></label>
+      <label>Difficulties<textarea name="difficulties" rows="2" placeholder="Which concept needs revision?"></textarea></label>
+      <button class="primary-btn" type="submit">➤ Save Update</button>
+    </form>
+  </section>
+</div>
+
+<section class="mentor">
+  <div class="mentor-icon">🤖</div>
+  <div class="mentor-copy"><span class="eyebrow">YOUR AI MENTOR · STRICT MODE</span><h2>Today's reminder</h2><p>{{ motivation }}</p><small>Excuses don't build ranks. Consistent effort does. Log your work honestly.</small></div>
+  <div class="mentor-badge">👑 Discipline mode</div>
+</section>
+{% endblock %}

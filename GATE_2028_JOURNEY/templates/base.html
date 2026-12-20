@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}GATE 2028 | My Journey{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand-mark">🎓</div>
+    <h2>GATE 2028</h2><p class="brand-sub">Journey Tracker</p>
+    <nav>
+      <a class="{{ 'active' if request.endpoint == 'dashboard' else '' }}" href="{{ url_for('dashboard') }}">⌂ <span>Dashboard</span></a>
+      <a class="{{ 'active' if request.endpoint == 'all_updates' else '' }}" href="{{ url_for('all_updates') }}">▦ <span>My Updates</span></a>
+      <a href="{{ url_for('dashboard') }}#analytics">▥ <span>Analytics</span></a>
+      <a href="{{ url_for('dashboard') }}#daily-form">☷ <span>Study Plan</span></a>
+    </nav>
+    <div class="sidebar-quote">“Dream Big.<br>Prepare Hard.<br>Achieve More.”<span>✦</span></div>
+  </aside>
+
+  <main class="main">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+    <footer>❤️ Your effort matters. <span>GATE 2028 — Let's make it count!</span></footer>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
